@@ -7,6 +7,17 @@ resolution-markers = [
     "sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+members = [
+    "2026",
+    "adventcode",
+]
+
+[[package]]
+name = "2026"
+version = "0.1.0"
+source = { editable = "2026" }
+
 [[package]]
 name = "adventcode"
 version = "0.1.0"
