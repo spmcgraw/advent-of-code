@@ -9,14 +9,9 @@ resolution-markers = [
 
 [manifest]
 members = [
-    "2026",
     "adventcode",
+    "adventcode2026",
 ]
-
-[[package]]
-name = "2026"
-version = "0.1.0"
-source = { editable = "2026" }
 
 [[package]]
 name = "adventcode"
@@ -36,6 +31,11 @@ requires-dist = [{ name = "pandas", specifier = ">=3.1.2" }]
 
 [package.metadata.requires-dev]
 dev = [{ name = "ipykernel", specifier = ">=7.4.0" }]
+
+[[package]]
+name = "adventcode2026"
+version = "0.1.0"
+source = { editable = "2026" }
 
 [[package]]
 name = "appnope"
