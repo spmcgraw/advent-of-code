@@ -1,7 +1,7 @@
 [project]
 name = "2026"
 version = "0.1.0"
-description = "Add your description here"
+description = "The 2026 Advent of Code Challenge submissions"
 readme = "README.md"
 authors = [
     { name = "Sean McGraw", email = "spmcgraw@gmail.com" }
@@ -10,7 +10,7 @@ requires-python = ">=3.15"
 dependencies = []
 
 [project.scripts]
-2026 = "2026:main"
+adventcode2026 = "adventcode2026:main"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
