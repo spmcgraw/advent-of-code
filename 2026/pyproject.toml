@@ -13,6 +13,7 @@ dependencies = []
 adventcode2026 = "adventcode2026:main"
 day2= "adventcode2026.day2:main"
 day3 = "adventcode2026.day3:main"
+day4 = "adventcode2026.day4:main"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
