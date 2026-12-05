@@ -5,6 +5,7 @@ https://adventofcode.com/2026/day/4
 """
 
 from pathlib import Path
+from time import perf_counter
 
 
 def read_input_file(filepath: Path) -> str:
@@ -39,10 +40,21 @@ def part2(barcodes: str) -> int:
 
 def main() -> None:
     DATA = Path(__file__).resolve().parents[2] / "data" / "day4" / "input.txt"
+    
+    start = perf_counter()
     barcodes = read_input_file(DATA)
 
-    print('Total instructions: ', part1(barcodes))
-    print('Part 2 total: ', part2(barcodes))
+    part1_start = perf_counter()
+    total1 = part1(barcodes)
+
+    part2_start = perf_counter()
+    total2 = part2(barcodes)
+
+    end = perf_counter()
+
+    print(f"Total instructions: {total1} ({part2_start - part1_start:.4f} s)")
+    print(f"Part 2 total: {total2} ({end - part2_start:.4f} s)")
+    print(f"Whole run: {end - start:.4f} s")
 
 if __name__ == "__main__":
     main()
