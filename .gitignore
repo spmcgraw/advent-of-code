@@ -11,3 +11,4 @@ wheels/
 
 # AoC puzzled input files
 input.txt
+template.py
