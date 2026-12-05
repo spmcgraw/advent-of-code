@@ -1,43 +1,48 @@
 """
 Advent of Code 2026
-Day 2: Fulminating Farmland
-https://adventofcode.com/2026/day/2
+Day 4: Perilous Pier
+https://adventofcode.com/2026/day/4
 """
 
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[2] / "data" / "day2" / "input.txt"
 
-COLORS = ('r', 'o', 'y', 'g', 'b', 'v')
-COLOR_IDX = {color: i for i, color in enumerate(COLORS)} # Enumerate colors
-SORTED_ORDER = ('r', 'v', 'b', 'g', 'y', 'o')
-
-def read_input_file(filepath: Path = DATA) -> str:
+def read_input_file(filepath: Path) -> str:
     return Path(filepath).read_text(encoding="utf-8").strip()
 
-# Part 1 - Determine total distance travelled 
-def part1(sequence: str, start: str = "r") -> int:
-    current = start
-    total_distance = 0
-    
-    for color in sequence:
-        to_color = COLOR_IDX[color]
-        from_color = COLOR_IDX[current]
-        distance = ((to_color - from_color - 1) % 6) + 1
-        total_distance += distance
-        current = color
-    return total_distance
+def fits(barcode: str, p: int) -> bool:
+    for start in range(p):
+        group = barcode[start::p]
+        set_group = set(group)
+        set_group.discard("?")
+        if len(set_group) > 1:
+            return False
+    return True
 
-# Part 2 - Rearrange program to be the longest possible route
-def part2(sequence: str) -> str:
-    return "".join(sorted(sequence, key=SORTED_ORDER.index))
+
+def min_instructions(barcode: str) -> int:
+    # Step 6: Try p = 1, 2, 3 ... up to len(barcode)
+    for p in range(1, len(barcode)+1):
+        if fits(barcode, p):
+            return p
+
+
+def part1(barcodes: str) -> int:
+    rows = barcodes.splitlines()
+    return sum(min_instructions(row) for row in rows)
+
+def part2(barcodes: str) -> int:
+    # Step 1: Remove the newlines
+    barcode = "".join(barcodes.splitlines())
+    return min_instructions(barcode)
 
 
 def main() -> None:
-    sequence = read_input_file()
+    DATA = Path(__file__).resolve().parents[2] / "data" / "day4" / "input.txt"
+    barcodes = read_input_file(DATA)
 
-    print('Total distance: ', part1(sequence))
-    print('Part 2 total distance: ', part1(part2(sequence)))
+    print('Total instructions: ', part1(barcodes))
+    print('Part 2 total: ', part2(barcodes))
 
 if __name__ == "__main__":
     main()
