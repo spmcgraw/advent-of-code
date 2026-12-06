@@ -11,8 +11,8 @@ from time import perf_counter
 def read_input_file(filepath: Path) -> str:
     return Path(filepath).read_text(encoding="utf-8").strip()
 
-def parse_buttons(text: str) -> list[str]:
-    buttons = text.split()
+def parse_buttons(input: str) -> list[str]:
+    buttons = input.split()
     return [s.strip("[]") for s in buttons]
 
 def press(value: int, button: str) -> int:
@@ -29,8 +29,8 @@ def press(value: int, button: str) -> int:
         return value // int(button[1:])
     return int(str(value) + button)
 
-def part1(text: str) -> int:
-    buttons = parse_buttons(text)
+def part1(input: str) -> int:
+    buttons = parse_buttons(input)
     seen = {0}
     current = {0}
 
@@ -41,7 +41,16 @@ def part1(text: str) -> int:
     return sum(seen)
 
 def part2(input: str) -> int:
-    pass
+    buttons = parse_buttons(input)
+    seen = {0}
+    current = {0}
+
+    while current:
+        new = {r for value in current for button in buttons
+               if (r := press(value, button)) <= 9999}
+        current = new - seen
+        seen |= new
+    return sum(seen)
 
 def main() -> None:
     DATA = Path(__file__).resolve().parents[2] / "data" / "day5" / "input.txt"
