@@ -3,7 +3,7 @@ Advent of Code 2026
 Day 6: Obscured Airfield
 https://adventofcode.com/2026/day/6
 """
-
+from math import isqrt
 from pathlib import Path
 from time import perf_counter
 
@@ -45,8 +45,47 @@ def part1(text: str) -> int:
         if len(distances) == 1:
             return int(light)
 
-def part2(text: str) -> int:
-    pass
+def grid_positions(lights: dict[str, set[str]]) -> dict[str, tuple[int, int]]:
+    N = isqrt(len(lights))
+    corners = [light for light, links in lights.items() if len(links) == 2]
+    X = corners[0]
+    dX = distances_from(X, lights)
+    Y = next(corner for corner in corners if dX[corner] == N - 1)
+    dY = distances_from(Y, lights)
+    postitions = {}
+    for light in lights:
+        row = (dX[light] + dY[light] - (N-1)) // 2
+        col = (dX[light] - dY[light] + (N-1)) // 2
+        postitions[light] = (row, col)
+    return postitions
+
+def transform(p: tuple[int, int], swap: bool, sx: int, sy: int) -> tuple[int, int]:
+    x, y = p
+    if swap:
+        x, y = y, x
+    return (x * sx, y * sy)
+
+def part2(text: str) -> tuple[int, int]:
+    lights = parse_lights(text)
+    pos = grid_positions(lights)
+    targets = {"1": (47, 30), "2": (29, 59), "3": (56, 35)}
+    for swap in (False, True):
+        for sx in (1, -1):
+            for sy in (1, -1):
+                moved = {k: transform(pos[k], swap, sx, sy) for k in targets}
+
+                dx = targets["1"][0] - moved["1"][0]
+                dy = targets["1"][1] - moved["1"][1]
+
+                if all(
+                    moved[k][0] + dx == targets[k][0]
+                    and moved[k][1] + dy == targets[k][1]
+                    for k in targets
+                ):
+                    x, y = transform(pos["2026"], swap, sx, sy)
+                    return (x + dx, y + dy)
+
+    raise ValueError("No orientation matches the targets")
 
 def main() -> None:
     DATA = Path(__file__).resolve().parents[2] / "data" / "day6" / "input.txt"
