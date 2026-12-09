@@ -48,11 +48,12 @@ def locate(name: str, fixed, offsets, between, cache) -> tuple[int, int]:
 def part1(input: str) -> int:
     fixed, offsets, between = parse_instructions(input)
     x, y = locate("SHOVEL", fixed, offsets, between, {})
-    # Step 3: Return the answer as "x,y" (an f-string)
     return f"{x},{y}"
 
 def part2(input: str) -> int:
-    pass
+    fixed, offsets, between = parse_instructions(input)
+    x, y = locate("X", fixed, offsets, between, {})
+    return f"{x},{y}"
 
 def main() -> None:
     DATA = Path(__file__).resolve().parents[2] / "data" / "day7" / "input.txt"
